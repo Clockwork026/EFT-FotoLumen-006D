@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.fotolumen.controller.MainController"
+      prefWidth="1040.0" prefHeight="660.0" spacing="10">
+
+    <padding>
+        <Insets top="14" right="16" bottom="14" left="16"/>
+    </padding>
+
+    <!-- ENCABEZADO SIMPLE -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox HBox.hgrow="ALWAYS">
+            <Label text="FotoLumen - JavaFX + MySQL" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #174c75;"/>
+            <Label text="Gestion de Clientes y Reservas Fotograficas (Retrato y Producto)" style="-fx-font-size: 12px; -fx-text-fill: #566777;"/>
+        </VBox>
+        <Label text="Clientes:"/>
+        <Label fx:id="lblTotalClientes" text="0" style="-fx-font-weight: bold;"/>
+        <Label text="Reservas:"/>
+        <Label fx:id="lblTotalReservas" text="0" style="-fx-font-weight: bold;"/>
+        <Label text="Ingresos Activos:"/>
+        <Label fx:id="lblIngresosActivos" text="\$0" style="-fx-font-weight: bold;"/>
+        <Button text="Recargar BD" onAction="#handleRecargarTodo"/>
+    </HBox>
+
+    <!-- PESTANAS RESERVAS Y CLIENTES -->
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+        <!-- PESTANA 1: RESERVAS -->
+        <Tab text="Reservas">
+            <HBox spacing="14">
+                <padding><Insets top="12" right="4" bottom="4" left="4"/></padding>
+
+                <VBox spacing="8" prefWidth="310">
+                    <Label text="Datos de la Reserva" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtReservaCodigo" editable="false" promptText="Codigo"/>
+                    <ComboBox fx:id="cmbReservaCliente" maxWidth="Infinity" promptText="Seleccione cliente"/>
+                    <ComboBox fx:id="cmbTipoServicio" maxWidth="Infinity"/>
+                    <DatePicker fx:id="dpFechaSesion" maxWidth="Infinity"/>
+                    <TextField fx:id="txtValorBase" promptText="Valor base (Ej: 45000)"/>
+                    <ComboBox fx:id="cmbEstadoReserva" maxWidth="Infinity"/>
+
+                    <VBox fx:id="boxCamposRetrato" spacing="6">
+                        <TextField fx:id="txtCantidadPersonas" promptText="Cantidad personas (Ej: 2)"/>
+                        <CheckBox fx:id="chkMaquillaje" text="Incluye maquillaje (+$15.000)"/>
+                    </VBox>
+
+                    <VBox fx:id="boxCamposProducto" spacing="6" visible="false" managed="false">
+                        <TextField fx:id="txtCantidadProductos" promptText="Cantidad productos (Ej: 10)"/>
+                        <CheckBox fx:id="chkFondoPersonalizado" text="Fondo personalizado (+$12.000)"/>
+                    </VBox>
+
+                    <HBox spacing="6">
+                        <Button text="Agregar" onAction="#handleRegistrarReserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Actualizar" onAction="#handleActualizarReserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="6">
+                        <Button text="Eliminar" onAction="#handleEliminarReserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Limpiar" onAction="#handleLimpiarFormularioReserva" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <Label text="Filtro Tipo:"/>
+                        <ComboBox fx:id="cmbFiltroTipo" prefWidth="120"/>
+                        <Label text="Estado:"/>
+                        <ComboBox fx:id="cmbFiltroEstado" prefWidth="130"/>
+                        <Button text="Ver Resumen" onAction="#handleVerResumenReserva"/>
+                    </HBox>
+
+                    <TableView fx:id="tblReservas" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colResCodigo" text="Codigo" prefWidth="90"/>
+                            <TableColumn fx:id="colResCliente" text="Cliente" prefWidth="165"/>
+                            <TableColumn fx:id="colResTipo" text="Servicio" prefWidth="90"/>
+                            <TableColumn fx:id="colResFecha" text="Fecha" prefWidth="100"/>
+                            <TableColumn fx:id="colResBase" text="Valor Base" prefWidth="90"/>
+                            <TableColumn fx:id="colResTotal" text="Total Final" prefWidth="95"/>
+                            <TableColumn fx:id="colResEstado" text="Estado" prefWidth="100"/>
+                        </columns>
+                        <columnResizePolicy>
+                            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                        </columnResizePolicy>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <!-- PESTANA 2: CLIENTES -->
+        <Tab text="Clientes">
+            <HBox spacing="14">
+                <padding><Insets top="12" right="4" bottom="4" left="4"/></padding>
+
+                <VBox spacing="8" prefWidth="310">
+                    <Label text="Datos del Cliente" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="txtClienteCodigo" editable="false" promptText="Codigo"/>
+                    <TextField fx:id="txtClienteNombre" promptText="Nombre completo o empresa"/>
+                    <TextField fx:id="txtClienteCorreo" promptText="Correo electronico"/>
+
+                    <HBox spacing="6">
+                        <Button text="Agregar" onAction="#handleRegistrarCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Actualizar" onAction="#handleActualizarCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    <HBox spacing="6">
+                        <Button text="Eliminar" onAction="#handleEliminarCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                        <Button text="Limpiar" onAction="#handleLimpiarFormularioCliente" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                </VBox>
+
+                <TableView fx:id="tblClientes" HBox.hgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCliCodigo" text="Codigo" prefWidth="120"/>
+                        <TableColumn fx:id="colCliNombre" text="Nombre" prefWidth="280"/>
+                        <TableColumn fx:id="colCliCorreo" text="Correo" prefWidth="280"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                    </columnResizePolicy>
+                </TableView>
+            </HBox>
+        </Tab>
+    </TabPane>
+</VBox>
