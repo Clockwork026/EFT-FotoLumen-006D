@@ -79,9 +79,9 @@ public abstract class ReservaFoto implements Resumible {
         String estadoNormalizado = estado.trim().toUpperCase();
         if (!estadoNormalizado.equals("PENDIENTE")
                 && !estadoNormalizado.equals("CONFIRMADA")
-                && !estadoNormalizado.equals("COMPLETADA")
+                && !estadoNormalizado.equals("FINALIZADA")
                 && !estadoNormalizado.equals("CANCELADA")) {
-            throw new IllegalArgumentException("Estado invalido. Debe ser PENDIENTE, CONFIRMADA, COMPLETADA o CANCELADA.");
+            throw new IllegalArgumentException("Estado invalido. Debe ser PENDIENTE, CONFIRMADA, FINALIZADA o CANCELADA.");
         }
         this.estado = estadoNormalizado;
     }

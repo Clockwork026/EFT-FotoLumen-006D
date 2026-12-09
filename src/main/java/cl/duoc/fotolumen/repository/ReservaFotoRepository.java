@@ -64,6 +64,10 @@ public class ReservaFotoRepository {
         ReservaFoto existente = buscarPorCodigo(reservaActualizada.getCodigo())
                 .orElseThrow(() -> new IllegalArgumentException("No existe una reserva con codigo " + reservaActualizada.getCodigo() + "."));
 
+        if ("FINALIZADA".equalsIgnoreCase(existente.getEstado())) {
+            throw new IllegalArgumentException("No se puede modificar una reserva en estado FINALIZADA.");
+        }
+
         validarDisponibilidadClienteFecha(
                 reservaActualizada.getCliente().getCodigo(),
                 reservaActualizada.getFechaSesion(),
@@ -84,6 +88,10 @@ public class ReservaFotoRepository {
     public void eliminar(String codigo) {
         ReservaFoto existente = buscarPorCodigo(codigo)
                 .orElseThrow(() -> new IllegalArgumentException("No existe una reserva con codigo " + codigo + "."));
+
+        if ("FINALIZADA".equalsIgnoreCase(existente.getEstado())) {
+            throw new IllegalArgumentException("No se puede eliminar una reserva en estado FINALIZADA.");
+        }
 
         boolean eliminadoEnBD = reservaFotoDAO.eliminar(existente.getCodigo());
         if (!eliminadoEnBD) {
