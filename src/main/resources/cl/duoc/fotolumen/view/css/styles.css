@@ -1,0 +1,13 @@
+/* Hoja de estilos base para FotoLumen JavaFX */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 13px;
+}
+
+.button {
+    -fx-cursor: hand;
+}
+
+.table-view .column-header .label {
+    -fx-font-weight: bold;
+}

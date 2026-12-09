@@ -16,7 +16,7 @@
     <!-- ENCABEZADO SIMPLE -->
     <HBox alignment="CENTER_LEFT" spacing="12">
         <VBox HBox.hgrow="ALWAYS">
-            <Label text="FotoLumen - JavaFX + MySQL" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #174c75;"/>
+            <Label text="FotoLumen" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #174c75;"/>
             <Label text="Gestion de Clientes y Reservas Fotograficas (Retrato y Producto)" style="-fx-font-size: 12px; -fx-text-fill: #566777;"/>
         </VBox>
         <Label text="Clientes:"/>
